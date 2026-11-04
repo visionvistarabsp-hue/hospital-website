@@ -1,0 +1,14 @@
+# Netlify deployment config for Next.js (App Router).
+# Build/protected via the OpenNext adapter, which Netlify auto-applies
+# for Next.js projects. Suggested values per docs.netlify.com/frameworks/next-js.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[dev]
+  command = "next dev"
+  port = 3000
+
+[build.environment]
+  # Keep in-flight sessions working across deploys (opt-in, recommended).
+  NETLIFY_NEXT_SKEW_PROTECTION = "true"

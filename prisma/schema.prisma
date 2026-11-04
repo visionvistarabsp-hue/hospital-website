@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         String    @default("admin")
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String
+  icon        String
+  color       String   @default("#0f766e")
+  doctors     Doctor[]
+}
+
+model Doctor {
+  id            String        @id @default(cuid())
+  name          String
+  specialty     String
+  departmentId  String
+  qualification String
+  experience    Int
+  image         String
+  bio           String
+  days          String[]
+  hoursFrom     String
+  hoursTo       String
+  phone         String
+  active        Boolean       @default(true)
+  appointments  Appointment[]
+  department    Department    @relation(fields: [departmentId], references: [id])
+  tokens        OPDToken[]
+}
+
+model Patient {
+  id           String        @id @default(cuid())
+  name         String
+  phone        String
+  email        String?
+  age          Int
+  gender       String
+  address      String?
+  bloodGroup   String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  appointments Appointment[]
+  bills        Bill[]
+  visits       Visit[]
+  tokens       OPDToken[]
+}
+
+model Appointment {
+  id        String   @id @default(cuid())
+  patientId String
+  doctorId  String
+  date      DateTime
+  time      String
+  reason    String?
+  status    String   @default("pending")
+  notes     String?
+  createdAt DateTime @default(now())
+  doctor    Doctor   @relation(fields: [doctorId], references: [id])
+  patient   Patient  @relation(fields: [patientId], references: [id])
+  tokens    OPDToken[]
+}
+
+model Visit {
+  id        String   @id @default(cuid())
+  patientId String
+  doctorId  String?
+  date      DateTime @default(now())
+  diagnosis String?
+  treatment String?
+  fees      Float    @default(0)
+  tokenId   String?  @unique
+  token     OPDToken? @relation("TokenVisit", fields: [tokenId], references: [id])
+  patient   Patient  @relation(fields: [patientId], references: [id])
+}
+
+model OPDToken {
+  id            String    @id @default(cuid())
+  date          DateTime  @default(now())
+  number        Int
+  patientId     String
+  doctorId      String
+  status        String    @default("waiting")
+  source        String    @default("walkin")
+  appointmentId String?
+  calledAt      DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime  @default(now())
+
+  visit       Visit?      @relation("TokenVisit")
+  patient     Patient     @relation(fields: [patientId], references: [id])
+  doctor      Doctor      @relation(fields: [doctorId], references: [id])
+  appointment Appointment? @relation(fields: [appointmentId], references: [id])
+}
+
+model Bill {
+  id        String   @id @default(cuid())
+  invoiceNo String   @unique
+  patientId String
+  items     Json
+  subtotal  Float
+  discount  Float    @default(0)
+  tax       Float    @default(0)
+  total     Float
+  paid      Float    @default(0)
+  due       Float    @default(0)
+  status    String   @default("unpaid")
+  createdAt DateTime @default(now())
+  patient   Patient  @relation(fields: [patientId], references: [id])
+}
+
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  message   String
+  status    String   @default("new")
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
