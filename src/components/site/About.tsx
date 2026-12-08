@@ -8,7 +8,7 @@ const cards = [
   { icon: Stethoscope, title: "Medical Unit", desc: "Consultation, pathology, X-ray, ECG, dressing & injection services and inpatient care.", color: "from-medical-400 to-cyan-400", glow: "bg-medical-500/20" },
   { icon: Activity, title: "Physiotherapy Unit", desc: "Care for neck, back, knee and joint pain, mobility rehabilitation and cerebral palsy physiotherapy.", color: "from-blue-400 to-teal-400", glow: "bg-blue-500/20" },
   { icon: HeartPulse, title: "Surgical Unit", desc: "General surgical procedures, with laparoscopic and thyroid surgery as listed in the brochure (pending verification).", color: "from-rose-400 to-pink-500", glow: "bg-rose-500/20" },
-  { icon: Pill, title: "Med Sarthi", desc: "A unit of Narayani Medicos — online medicine delivery with app-based ordering. Discounts as advertised, terms apply.", color: "from-amber-400 to-orange-500", glow: "bg-amber-500/20" },
+  { icon: Pill, title: "Med Sarthi", desc: "A unit of Narayani Medicos — online medicine delivery via WhatsApp. Discounts as advertised, terms apply.", color: "from-amber-400 to-orange-500", glow: "bg-amber-500/20" },
 ];
 
 export default function About() {

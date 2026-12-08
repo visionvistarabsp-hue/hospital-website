@@ -4,7 +4,7 @@ import {
   Phone,
   Mail,
   Globe,
-  Smartphone,
+  MessageCircle,
   Percent,
   Truck,
   CheckCircle2,
@@ -14,7 +14,7 @@ import { MED_SARTHI } from "@/lib/clinic";
 
 export default function MedSarthi() {
   const highlights = [
-    { icon: Smartphone, title: "App-Based Ordering", desc: "Order medicines through the Med Sarthi mobile app." },
+    { icon: MessageCircle, title: "WhatsApp Ordering", desc: "Order medicines directly on WhatsApp at 6267312960 and get home delivery." },
     { icon: Percent, title: "Discounts 20–50%", desc: "As advertised by the service — subject to applicable terms." },
     { icon: Truck, title: "Home Delivery", desc: "Medicines delivered to your doorstep; delivery charges may apply." },
   ];
@@ -65,6 +65,15 @@ export default function MedSarthi() {
               Discounts subject to terms; delivery charges may apply.
             </div>
             <div className="flex flex-wrap justify-center items-center gap-3">
+              <a
+                href="https://wa.me/916267312960?text=Hi%2C%20I%20would%20like%20to%20order%20medicines%20via%20Med%20Sarthi."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-green-500 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-green-600"
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp Order
+              </a>
               {MED_SARTHI.phones.map((p) => (
                 <a
                   key={p.display}

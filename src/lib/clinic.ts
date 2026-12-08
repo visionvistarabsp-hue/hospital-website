@@ -28,6 +28,7 @@ export const NAV_LINKS = [
   { label: "Departments", href: "/#departments" },
   { label: "Doctors", href: "/#doctors" },
   { label: "Services", href: "/#services" },
+  { label: "Health Related Videos", href: "/#health-related-videos" },
   { label: "Contact", href: "/#contact" },
 ];
 

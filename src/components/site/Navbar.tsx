@@ -71,7 +71,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-medical-50 hover:text-medical-700"
+                className="whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium text-slate-700 transition-colors hover:bg-medical-50 hover:text-medical-700 xl:px-3.5 xl:text-sm"
               >
                 {link.label}
               </a>
@@ -87,7 +87,7 @@ export default function Navbar() {
             </Link>
             <Link
               href="/admin"
-              className="hidden rounded-full border border-medical-200 px-4 py-2.5 text-sm font-semibold text-medical-700 transition-colors hover:bg-medical-50 md:inline-flex"
+              className="hidden rounded-full border border-medical-200 px-4 py-2.5 text-sm font-semibold text-medical-700 transition-colors hover:bg-medical-50 xl:inline-flex"
             >
               Admin
             </Link>
